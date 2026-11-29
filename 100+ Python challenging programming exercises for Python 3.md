@@ -1432,6 +1432,7 @@ print(u)
 Write a special comment to indicate a Python source code file is in unicode.
 
 Hints:
+The marker is an *encoding declaration* (a "coding cookie", PEP 263). It must appear on the first or second line of the file and match the pattern `coding[:=]\s*([-\w.]+)`.
 
 Solution:
 ```python
@@ -1440,6 +1441,8 @@ Solution:
 
 #----------------------------------------#
 ```
+
+**How this works.** `# -*- coding: utf-8 -*-` tells the Python parser which codec to use when decoding the source file, so non-ASCII characters (e.g. `é`, `→`, `λ`) are read correctly. The `-*- ... -*-` decoration is only traditional — the parser really looks for the word `coding` followed by `:` or `=` and an encoding name, so `# coding: utf-8` and `# coding=utf-8` are equivalent. Per PEP 263 the cookie is only honoured on **line 1 or line 2** (line 2 is allowed so a shebang `#!/usr/bin/env python3` can stay first); anywhere later it is ignored. In Python 3 the default source encoding is already UTF-8, so the declaration is redundant for `.py` files but still meaningful for tools that honour it (e.g. `tokenize.detect_encoding`, editors, and Python 2 sources). The check in `work/R28-T036/check.py` verifies the published snippet really is a valid PEP 263 cookie: it must sit within the first two lines and `tokenize.detect_encoding` must report `utf-8`.
 
 ### Question 64
 
