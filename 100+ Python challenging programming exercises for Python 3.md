@@ -812,6 +812,14 @@ def printValue(s1,s2):
 printValue("3","4") #34
 ```
 
+`+` joins two strings in order, even if both strings contain digits. An empty
+string contributes zero characters. With two empty strings the result is `""`,
+so `print()` writes only its final newline.
+
+```python
+printValue("", "")
+```
+
 ### Question 31
 Define a function that can accept two strings as input and print the string with maximum length in console. If two strings have the same length, then the function should print al l strings line by line.
 
