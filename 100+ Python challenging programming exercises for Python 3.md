@@ -1784,6 +1784,11 @@ Solution:
 import random
 print(random.choice([i for i in range(201) if i%5==0 and i%7==0]))
 ```
+Smallest case:
+If the upper limit is `range(11)` (0 to 10, as the question text says), the list is `[0]`, so the program always prints `0`.
+
+Precondition:
+`random.choice` needs a non-empty list. The list always contains `0`, because `0%5==0` and `0%7==0`, so the code never fails with `range(201)` or `range(11)`.
 
 ### Question 78
 Please write a program to generate a list with 5 random numbers between 100 and 200 inclusive.
