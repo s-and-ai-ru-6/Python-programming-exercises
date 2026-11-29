@@ -1,0 +1,8 @@
+--- published example input ---
+New to Python or choosing between Python 2 and Python 3? Read Python 2 or Python 3.
+--- smallest supported input (one word) ---
+a
+--- bounded variation (repeated words) ---
+a a b
+--- bounded variation (empty line) ---
+
