@@ -1,0 +1,19 @@
+Question 62
+Command: python3 work/R28-T030/check.py
+
+3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]
+ASCII line | stdin='hello\n' | expected='hello\n' | actual='hello\n'
+empty ASCII line | stdin='\n' | expected='\n' | actual='\n'
+Checker exit status: 0
+
+Temporary negative control: replace 'u = s' with 'u = s.encode("utf-8")'
+Negative control exit status: 1
+3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]
+ASCII line | stdin='hello\n' | expected='hello\n' | actual="b'hello'\n"
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+    assert type(u) is str
+           ^^^^^^^^^^^^^^
+AssertionError
+
+Markdown rendered with RDoc 7.0.4. Verified 1 Python code block(s), the question heading and any exercise links.
