@@ -1,0 +1,2 @@
+every run prints a permutation of the input list
+shuffle(li) returns None while li is shuffled in place
