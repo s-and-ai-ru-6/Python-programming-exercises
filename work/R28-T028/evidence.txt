@@ -1,0 +1,19 @@
+Question 61
+Command: python3 work/R28-T028/check.py
+
+3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]
+published Unicode literal | stdin='' | expected='hello world!\n' | actual='hello world!\n'
+empty Unicode literal | stdin='' | expected='\n' | actual='\n'
+Checker exit status: 0
+
+Temporary negative control: replace 'unicodeString = u"hello world!"' with 'unicodeString = b"hello world!"'
+Negative control exit status: 1
+3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]
+published Unicode literal | stdin='' | expected='hello world!\n' | actual="b'hello world!'\n"
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    assert type(unicodeString) is str
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Markdown rendered with RDoc 7.0.4. Verified 2 Python code block(s), the question heading and any exercise links.
