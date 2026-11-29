@@ -1538,6 +1538,23 @@ n=int(input())
 print(f(n))
 ```
 
+The smallest supported index is `0`, which prints `0`. For `n >= 0`, the
+recursive solution can calculate the same values multiple times. For example,
+`f(3)` calls `f(1)` directly and again through `f(2)`.
+
+Counting entries to `f` gives the results below. The call count includes the
+initial call. The stack depth counts only active `f` calls.
+
+| Input | Printed value | Calls to `f` | Maximum stack depth |
+| --- | --- | --- | --- |
+| `0` | `0` | 1 | 1 |
+| `3` | `2` | 5 | 3 |
+| `7` | `13` | 41 | 7 |
+
+The recursive call count grows exponentially. At any given time only one
+path through the recursion is active, so the maximum stack depth grows
+linearly with `n`.
+
 ### Question 67
 The Fibonacci Sequence is computed based on the following formula:
 
