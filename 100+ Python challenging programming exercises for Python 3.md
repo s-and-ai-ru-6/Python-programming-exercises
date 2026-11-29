@@ -1414,18 +1414,26 @@ print(unicodeString)
 ```
 
 ### Question 62
-Write a program to read an ASCII string and to convert it to a unicode string encoded by utf-8.
+Read a line of ASCII text and print it as a Unicode string in Python 3.
 
 Hints:
 
-Use unicode() function to convert.
+`input()` already returns a Unicode `str` and removes the trailing newline.
+The original example used Python 2's `unicode()` function, which is undefined
+in Python 3. When a program needs to write UTF-8 bytes, it can call
+`s.encode("utf-8")`. Printing those bytes directly displays their `b'...'`
+representation, which changes the required output.
 
 Solution:
 ```python
 s = input()
-u = unicode( s ,"utf-8")
+u = s
 print(u)
 ```
+
+For input `hello`, the program prints `hello` followed by a newline. Press
+Enter without typing any characters to supply the empty string and get one
+blank line.
 
 ### Question 63
 
