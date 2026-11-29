@@ -1413,6 +1413,17 @@ unicodeString = u"hello world!"
 print(unicodeString)
 ```
 
+This example takes no input. The output is `hello world!`, including the
+exclamation mark. In Python 3 both `u"hello world!"` and `"hello world!"`
+produce a `str`. By contrast, `b"hello world!"` produces `bytes`, and printing
+it shows `b'hello world!'`. The smallest string literal, `u""`, is also a
+`str` and prints a blank line.
+
+```python
+empty = u""
+print(empty)
+```
+
 ### Question 62
 Write a program to read an ASCII string and to convert it to a unicode string encoded by utf-8.
 
