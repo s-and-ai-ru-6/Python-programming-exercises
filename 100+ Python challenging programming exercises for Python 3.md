@@ -1036,6 +1036,20 @@ def printTuple():
 		
 printTuple()
 ```
+
+The loop collects 20 squares in a list, then `tuple()` copies the elements
+into a tuple. A generator expression yields the squares one at a time to
+`tuple()`, so the program skips creating a separate list of 20 elements.
+Both versions take no input and print the same 20-element tuple, starting at
+`1` and ending at `400`.
+
+```python
+def printTuple():
+    print(tuple(i ** 2 for i in range(1, 21)))
+
+printTuple()
+```
+
 ### Question 42
 With a given tuple (1,2,3,4,5,6,7,8,9,10), write a program to print the first half values in one line and the last half values in one line. 
 

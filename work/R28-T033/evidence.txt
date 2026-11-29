@@ -1,0 +1,26 @@
+Question 41
+Command: python3 work/R28-T033/check.py
+
+3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]
+published no-input list method | stdin='' | expected='(1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225, 256, 289, 324, 361, 400)\n' | actual='(1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225, 256, 289, 324, 361, 400)\n'
+no-input generator method | stdin='' | expected='(1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225, 256, 289, 324, 361, 400)\n' | actual='(1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225, 256, 289, 324, 361, 400)\n'
+Checker exit status: 0
+
+Temporary negative control: replace 'range(1, 21)' with 'range(1, 20)'
+Negative control exit status: 1
+3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]
+published no-input list method | stdin='' | expected='(1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225, 256, 289, 324, 361, 400)\n' | actual='(1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225, 256, 289, 324, 361, 400)\n'
+no-input generator method | stdin='' | expected='(1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225, 256, 289, 324, 361, 400)\n' | actual=''
+Traceback (most recent call last):
+  File "<string>", line 13, in <module>
+    printTuple()
+    ~~~~~~~~~~^^
+  File "<string>", line 11, in printTuple
+    print(tuple(i ** 2 for i in range(1, 20)))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 6, in print
+    assert value == tuple(i ** 2 for i in range(1, 21))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Markdown rendered with RDoc 7.0.4. Verified 2 Python code block(s), the question heading and any exercise links.
