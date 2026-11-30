@@ -1364,14 +1364,19 @@ In case of input data being supplied to the question, it should be assumed to be
 
 Hints:
 
-Use \w to match letters.
+Use `\w` to match letters (use a raw string `r"..."` in Python 3, and `input()` instead of Python 2 `raw_input()`).
+Resource and copy/view behavior:
+- `re.match(pat2, emailAddress)` compiles/caches the regex pattern via `re`'s internal cache and scans the input string in `O(n)` time (`\w+` is delimited by `@` and `\.`, avoiding backtracking).
+- `r2.group(2)` returns a newly allocated `str` copy of the matched slice (`O(k)` space for a company name of length `k`, not a zero-copy view).
+- Smallest supported input example: `a@b.com` -> `b`.
 
 Solution:
 ```python
 import re
-emailAddress = raw_input()
-pat2 = "(\w+)@(\w+)\.(com)"
-r2 = re.match(pat2,emailAddress)
+
+emailAddress = input()
+pat2 = r"(\w+)@(\w+)\.(com)"
+r2 = re.match(pat2, emailAddress)
 print(r2.group(2))
 ```
 
