@@ -1,0 +1,44 @@
+{
+  "task_id": "R28-T048",
+  "question": 57,
+  "published_case": {
+    "input": "something wrong",
+    "expected": {
+      "is_exception": true,
+      "msg": "something wrong",
+      "str_error": "something wrong",
+      "args": [
+        "something wrong"
+      ],
+      "kw_str_error": "",
+      "kw_args": []
+    },
+    "actual": {
+      "is_exception": true,
+      "is_myerror": true,
+      "msg": "something wrong",
+      "str_error": "something wrong",
+      "args": [
+        "something wrong"
+      ],
+      "kw_msg": "something wrong",
+      "kw_str_error": "",
+      "kw_args": [],
+      "smallest_msg": "",
+      "missing_arg_error": "TypeError"
+    }
+  },
+  "smallest_case": {
+    "input": "",
+    "expected_msg": "",
+    "actual_msg": ""
+  },
+  "unsupported_case": {
+    "call": "MyError()",
+    "expected_exception": "TypeError",
+    "actual": "TypeError"
+  },
+  "negative_check_failed_as_expected": true,
+  "python_version": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+}

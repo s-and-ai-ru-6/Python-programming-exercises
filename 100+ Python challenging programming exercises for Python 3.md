@@ -1305,6 +1305,10 @@ Define a custom exception class which takes a string message as attribute.
 Hints:
 
 To define a custom exception, we need to define a class inherited from Exception.
+Source contract and limitation:
+- `__init__(self, msg)` requires one argument `msg`; calling `MyError()` with no arguments fails with `TypeError`.
+- `BaseException.__new__` populates `error.args` from positional arguments only, so `MyError("something wrong")` sets both `error.msg == "something wrong"` and `str(error) == "something wrong"`. However, because `__init__` does not call `super().__init__(msg)` or override `__str__`, calling `MyError(msg="something wrong")` (keyword argument) leaves `error.args == ()` and `str(error) == ""` even though `error.msg == "something wrong"`.
+- Smallest supported input: `MyError("")`, which produces an `Exception` instance with `msg == ""`.
 
 Solution:
 ```python
