@@ -1337,14 +1337,24 @@ In case of input data being supplied to the question, it should be assumed to be
 
 Hints:
 
-Use \w to match letters.
+Use `\w` to match letters (use a raw string `r"..."` in Python 3, and `input()` instead of Python 2 `raw_input()`).
+For `john@google.com`, `re.match(r"(\w+)@((\w+\.)+(com))", emailAddress)` produces intermediate capture groups:
+- `group(0)`: `'john@google.com'` (full match)
+- `group(1)`: `'john'` (username)
+- `group(2)`: `'google.com'` (domain)
+- `group(3)`: `'google.'` (last subdomain label + dot)
+- `group(4)`: `'com'` (TLD)
+
+Smallest supported input example: `a@b.com` -> `a`.
 
 Solution:
 ```python
 import re
-emailAddress = raw_input()
-pat2 = "(\w+)@((\w+\.)+(com))"
-r2 = re.match(pat2,emailAddress)
+
+emailAddress = input()
+# Capture groups: (1) username, (2) full domain, (3) subdomain label, (4) 'com'
+pat2 = r"(\w+)@((\w+\.)+(com))"
+r2 = re.match(pat2, emailAddress)
 print(r2.group(1))
 ```
 

@@ -1,0 +1,26 @@
+{
+  "task_id": "R28-T046",
+  "question": 58,
+  "published_case": {
+    "input": "john@google.com",
+    "expected_value": "john",
+    "expected_stdout": "john\n",
+    "actual_stdout": "john\n",
+    "intermediate_groups": {
+      "group_0": "john@google.com",
+      "group_1": "john",
+      "group_2": "google.com",
+      "group_3": "google.",
+      "group_4": "com"
+    }
+  },
+  "smallest_case": {
+    "input": "a@b.com",
+    "expected_value": "a",
+    "expected_stdout": "a\n",
+    "actual_stdout": "a\n"
+  },
+  "negative_check_failed_as_expected": true,
+  "python_version": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+}
