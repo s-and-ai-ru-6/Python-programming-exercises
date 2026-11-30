@@ -1,0 +1,12 @@
+--- published fixture (input [3,6,7,8], 5 runs) ---
+5/5 runs printed a permutation; sorted(output) == [3, 6, 7, 8] every time
+--- empty list (smallest supported input) (input [], 2 runs) ---
+2/2 runs printed a permutation; sorted(output) == [] every time
+--- single element (input [3], 2 runs) ---
+2/2 runs printed a permutation; sorted(output) == [3] every time
+--- two elements (input [1,2], 2 runs) ---
+2/2 runs printed a permutation; sorted(output) == [1, 2] every time
+--- misconception probe: li = shuffle(li) ---
+shuffle(li) returned: None
+li afterwards (sorted): [3, 6, 7, 8]
+(shuffle returns None; li itself is permuted in place)

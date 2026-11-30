@@ -1889,6 +1889,11 @@ shuffle(li)
 print(li)
 ```
 
+**Failure case / limitation.** Two things about this example are worth knowing:
+
+1. **`shuffle()` returns `None`.** It rearranges the list *in place* and returns nothing, so the common mistake `li = shuffle(li)` replaces the list with `None` and the next `print(li)` shows `None`. The correct pattern is exactly what the solution does: call `shuffle(li)` as a statement, then use `li`.
+2. **The output is nondeterministic.** Without a seed, `shuffle` uses the OS entropy source, so the printed order differs on every run — `[6, 3, 8, 7]`, `[8, 7, 3, 6]`, etc. The only guaranteed properties are that the result is still a list of length 4 containing the same elements (a permutation). For reproducible output, seed first: `import random; random.seed(42)` before calling `shuffle`. The smallest supported input is `[]` or `[3]`, which trivially "shuffle" to themselves. Verified by `work/R28-T038/check.py`, which asserts the permutation property rather than a fixed order.
+
 ### Question 86
 Please write a program to generate all sentences where subject is in ["I", "You"] and verb is in ["Play", "Love"] and the object is in ["Hockey","Football"].
 
