@@ -1,0 +1,22 @@
+Task: R28-T039
+Python Version: 3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]
+
+Published Solution Code:
+import random
+print(random.sample([i for i in range(1,1001) if i%5==0 and i%7==0], 5))
+
+Published Solution Output (k=5): [875, 140, 560, 700, 280]
+Smallest Supported Input Code (k=0):
+import random
+print(random.sample([i for i in range(1,1001) if i%5==0 and i%7==0], 0))
+
+Smallest Supported Input Output: []
+
+Resource Behavior Observations:
+ - Population: 28 integers divisible by 35 in range [1, 1000]
+ - Heap Memory (List Object): 312 bytes
+ - Copy vs. View: Independent list copy returned (is-check is False; mutations isolated)
+ - Average Execution Time: 20.91 microseconds
+
+Assertion Results: ALL PASSED
+Deliberate Wrong Result Test: PASSED (caught assertion mismatch)

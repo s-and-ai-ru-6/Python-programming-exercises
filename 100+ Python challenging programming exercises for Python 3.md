@@ -1821,6 +1821,24 @@ import random
 print(random.sample([i for i in range(1,1001) if i%5==0 and i%7==0], 5))
 ```
 
+Smallest Supported Input / Boundary Case:
+```python
+import random
+print(random.sample([i for i in range(1,1001) if i%5==0 and i%7==0], 0))
+```
+
+Resource Behavior & Operation Analysis:
+- **Time Complexity & Operation Breakdown**:
+  - The list comprehension iterates through 1000 integers (`range(1, 1001)`), performing 1000 modulo checks (`i % 5 == 0 and i % 7 == 0`), which takes $O(N)$ time.
+  - Exactly 28 multiples of 35 are found in $[1, 1000]$.
+  - `random.sample(population, k)` then executes in $O(k)$ selection time by maintaining selected indices.
+  - Overall execution time is bounded and deterministic in $O(N + k)$.
+- **Space & Copy vs. View Behavior**:
+  - The intermediate list `[i for i in range(1, 1001) if ...]` allocates a brand new 28-element Python list object in heap memory ($O(M)$ auxiliary space where $M=28$, approximately 312 bytes).
+  - `random.sample()` creates and returns a **new shallow copy list** containing the $k$ chosen elements; it does not mutate or return a view of the original population list.
+- **Smallest Supported Input ($k = 0$)**:
+  - Setting $k = 0$ is the minimum valid non-negative sample size, requiring $O(N)$ filtering while sampling returns an empty list `[]` without error.
+
 ### Question 81
 Please write a program to randomly print a integer number between 7 and 15 inclusive.
 
