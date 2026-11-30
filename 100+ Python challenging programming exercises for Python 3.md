@@ -1784,6 +1784,11 @@ Solution:
 import random
 print(random.choice([i for i in range(201) if i%5==0 and i%7==0]))
 ```
+Smallest case:
+If the upper limit is `range(11)` (0 to 10, as the question text says), the list is `[0]`, so the program always prints `0`.
+
+Precondition:
+`random.choice` needs a non-empty list. The list always contains `0`, because `0%5==0` and `0%7==0`, so the code never fails with `range(201)` or `range(11)`.
 
 ### Question 78
 Please write a program to generate a list with 5 random numbers between 100 and 200 inclusive.
@@ -1802,12 +1807,20 @@ Please write a program to randomly generate a list with 5 even numbers between 1
 
 Hints:
 Use random.sample() to generate a list of random values.
-
 Solution:
 ```python
 import random
 print(random.sample([i for i in range(100,201) if i%2==0], 5))
 ```
+Alternative method:
+```python
+import random
+print(random.sample(range(100, 201, 2), 5))
+```
+
+Difference: the solution above first builds a list of the 51 even numbers (`[100, 102, ..., 200]`) by testing each of the 101 numbers from 100 to 200 with `i%2==0`. The alternative uses `range(100, 201, 2)`, which represents the same 51 numbers without building a list or testing any number. With the same random seed, both print the same list.
+
+Property: the output is a list of 5 different even integers, each between 100 and 200 inclusive.
 
 ### Question 80
 Please write a program to randomly generate a list with 5 numbers, which are divisible by 5 and 7 , between 1 and 1000 inclusive.

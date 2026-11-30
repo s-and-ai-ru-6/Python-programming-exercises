@@ -1,0 +1,10 @@
+Python 3.14.7
+All checks passed
+
+Deliberate failure test: changed EXPECTED_COUNT from 5 to 6
+Traceback (most recent call last):
+  File "/Users/adityaraj/assignment 1/Python-programming-exercises/work/R28-T053/check.py", line 41, in <module>
+    assert len(result) == EXPECTED_COUNT, "wrong number of items"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: wrong number of items
+Exit code: 1

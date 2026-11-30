@@ -1,0 +1,21 @@
+Python 3.14.7
+All checks passed
+
+
+
+Check 1: published code (range(201))
+Input: Question 77 code from the .md file, run 50 times
+Expected: a value in {0, 35, 70, 105, 140, 175}, printed as "<number>" plus a newline
+Actual: all 50 runs passed
+
+Check 2: smallest case (range(1))
+Input: same code with range(201) replaced by range(1)
+Expected: the list is [0], so the output is exactly "0" plus a newline
+Actual: printed "0"
+
+Deliberate failure test:
+Changed the expected value to "1\n"
+Result: check failed with AssertionError (exit code non-zero)
+Changed it back to "0\n"; check passes again.
+
+Final result: All checks passed
