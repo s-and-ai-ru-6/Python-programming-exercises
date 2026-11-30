@@ -1,0 +1,3 @@
+exit=0 stdout='' stderr=''
+coding cookie on line <=2
+detect_encoding='utf-8'
