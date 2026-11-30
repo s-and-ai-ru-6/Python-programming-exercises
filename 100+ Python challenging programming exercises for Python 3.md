@@ -597,6 +597,16 @@ Then, the output of the program should be:
 Hints:
 In case of input data being supplied to the question, it should be assumed to be a console input.
 
+Step-by-step derivation (for the published example):
+- Initialize `pos = [0, 0]`, where `pos[0]` is vertical position and `pos[1]` is horizontal position.
+- `UP 5` -> `s.split(" ")` gives `["UP", "5"]`, `int("5") == 5`, `pos[0] += 5` -> `pos = [5, 0]`.
+- `DOWN 3` -> `s.split(" ")` gives `["DOWN", "3"]`, `pos[0] -= 3` -> `pos = [2, 0]`.
+- `LEFT 3` -> `s.split(" ")` gives `["LEFT", "3"]`, `pos[1] -= 3` -> `pos = [2, -3]`.
+- `RIGHT 2` -> `s.split(" ")` gives `["RIGHT", "2"]`, `pos[1] += 2` -> `pos = [2, -1]`.
+- Empty line `""` -> `if not s: break` exits the loop.
+- `math.sqrt(pos[1]**2 + pos[0]**2)` = `math.sqrt((-1)**2 + 2**2)` = `math.sqrt(5)` ≈ `2.236`; `int(round(2.236))` = `2`.
+- Smallest supported input: `UP 1` (followed by an empty line) sets `pos = [1, 0]` and prints `1`.
+
 Solution:
 
 ```python
