@@ -1,0 +1,13 @@
+Python 3.14.7
+
+Deliberate failure test: changed EXPECTED_FIXTURE from 7 to 8
+All checks passed
+Exit code: 0
+
+Deliberate failure test: changed EXPECTED_FIXTURE from 7 to 8
+Traceback (most recent call last):
+  File "/Users/adityaraj/assignment 1/Python-programming-exercises/work/R28-T054/check.py", line 27, in <module>
+    assert run(code) == EXPECTED_FIXTURE, "published example failed"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: published example failed
+Exit code: 1

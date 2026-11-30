@@ -796,6 +796,18 @@ def printValue(s1,s2):
 
 printValue("3","4")
 ```
+Invariant: for any two strings that each hold a whole number, `printValue(s1, s2)` prints one line with the decimal form of `int(s1)+int(s2)` and returns `None`. Swapping the two arguments prints the same line.
+
+Smallest case: `printValue("0","0")` prints `0`.
+
+Bounded variations (all inside the question's domain):
+- `printValue("10","20")` prints `30`
+- `printValue("-5","3")` prints `-2`
+- `printValue("100","-100")` prints `0`
+- `printValue("007","3")` prints `10`
+- `printValue("999999999999","1")` prints `1000000000000`
+
+Strings that do not hold a whole number, such as `"3.5"` or `"abc"`, are outside the question's domain; `int()` raises a `ValueError` for them.
 
 ### Question 30
 Define a function that can accept two strings as input and concatenate them and then print it in console.
