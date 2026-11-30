@@ -1933,6 +1933,20 @@ li = [x for x in li if x%5!=0 and x%7!=0]
 print(li)
 ```
 
+**Derivation.** The wording "divisible by 5 and 7" is ambiguous; the code keeps an element only when `x%5!=0 and x%7!=0`, i.e. it removes every number divisible by **5 or 7** (not just multiples of 35). Walking the fixture left to right:
+
+| x | x % 5 | x % 7 | kept? | why |
+|---|-------|-------|-------|-----|
+| 12 | 2 | 5 | yes | divisible by neither |
+| 24 | 4 | 3 | yes | divisible by neither |
+| 35 | 0 | 0 | no | divisible by 5 (and 7) |
+| 70 | 0 | 0 | no | divisible by 5 (and 7) |
+| 88 | 3 | 4 | yes | divisible by neither |
+| 120 | 0 | 1 | no | divisible by 5 |
+| 155 | 0 | 1 | no | divisible by 5 |
+
+Each `x` is tested by two modulo operations; the `and` keeps `x` only when both remainders are non-zero. The comprehension therefore produces `[12, 24, 88]`. The smallest supported input is the empty list `[]`, which yields `[]`. Verified by `work/R28-T037/check.py`.
+
 ### Question 89
 By using list comprehension, please write a program to print the list after removing the 0th, 2nd, 4th,6th numbers in [12,24,35,70,88,120,155].
 

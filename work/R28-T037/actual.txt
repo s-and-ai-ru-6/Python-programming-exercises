@@ -1,0 +1,18 @@
+--- published fixture ---
+want: [12, 24, 88]
+got:  [12, 24, 88]
+--- empty list (smallest supported input) ---
+want: []
+got:  []
+--- single removable element ---
+want: []
+got:  []
+--- single kept element ---
+want: []
+got:  []
+--- small mixed list ---
+want: [1]
+got:  [1]
+--- multiples of 35 only ---
+want: []
+got:  []

@@ -1,0 +1,2 @@
+published fixture -> [12, 24, 88]
+variations -> filtered list per x%5!=0 and x%7!=0
