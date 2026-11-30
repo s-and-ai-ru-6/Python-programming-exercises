@@ -645,6 +645,7 @@ to:1
 
 Hints
 In case of input data being supplied to the question, it should be assumed to be a console input.
+In Python 3, `freq.keys()` returns a read-only view with no `.sort()` method; wrap it in `sorted()` to get the alphanumerically ordered list of words. (In Python 2 `dict.keys()` returned a real list, so the original two-step `keys()` + `.sort()` idiom worked there.)
 
 Solution:
 
@@ -654,12 +655,29 @@ line = input()
 for word in line.split():
     freq[word] = freq.get(word,0)+1
 
-words = freq.keys()
-words.sort()
+words = sorted(freq.keys())
 
 for w in words:
     print("%s:%d" % (w,freq[w]))
 ```
+
+For the supplied input `New to Python or choosing between Python 2 and Python 3? Read Python 2 or Python 3.` the output is exactly:
+
+```
+2:2
+3.:1
+3?:1
+New:1
+Python:5
+Read:1
+and:1
+between:1
+choosing:1
+or:2
+to:1
+```
+
+The smallest supported input is a single word (e.g. `a`), which prints `a:1`; an empty line prints nothing because `freq` stays empty. Both the value and the printed `word:count` representation are asserted by `work/R28-T035/check.py`.
 
 ### Question 23
 level 1
