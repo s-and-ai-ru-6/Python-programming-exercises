@@ -1,0 +1,2 @@
+stdout: '<map object at 0x…>'
+list(squaredNumbers): [1, 4, 9, 16, 25, 36, 49, 64, 81, 100]

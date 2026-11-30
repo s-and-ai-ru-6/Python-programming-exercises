@@ -1115,6 +1115,8 @@ squaredNumbers = map(lambda x: x**2, li)
 print(squaredNumbers)
 ```
 
+**Note — the invariant of this example.** `map()` does not build a list; it returns a lazy iterator. For the published fixture `li = [1,2,3,4,5,6,7,8,9,10]` the iterator yields exactly `len(li)` values, and the value at position `i` is always `li[i] ** 2`, i.e. `[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]`. Because the iterator is lazy, `print(squaredNumbers)` shows the map object itself (e.g. `<map object at 0x...>`), not the squares — wrap it in `list()` to see the values. The same invariant holds for bounded variations: an empty input yields nothing, a single element yields its square, and negative or non-integer elements are squared element-wise (`[-2, 3]` → `[4, 9]`). Verified by `work/R28-T034/check.py`.
+
 ### Question 47
 Write a program which can map() and filter() to make a list whose elements are square of even number in [1,2,3,4,5,6,7,8,9,10].
 
