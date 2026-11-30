@@ -1,0 +1,15 @@
+Task: R28-T042
+Python Version: 3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]
+Extracted Solution Code:
+a = input()
+n1 = int( "%s" % a )
+n2 = int( "%s%s" % (a,a) )
+n3 = int( "%s%s%s" % (a,a,a) )
+n4 = int( "%s%s%s%s" % (a,a,a,a) )
+print(n1+n2+n3+n4)
+
+Execution Results:
+Input: 9 | Expected: 11106 | Actual: 11106 | Status: PASS
+Input: 0 | Expected: 0 | Actual: 0 | Status: PASS
+
+Deliberate Wrong Result Test: PASSED (caught assertion mismatch)

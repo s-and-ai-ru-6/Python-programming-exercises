@@ -390,6 +390,15 @@ Suppose the following input is supplied to the program:
 Then, the output should be:
 11106
 
+Smallest / Boundary Case:
+Suppose the following smallest supported single-digit input is supplied to the program:
+0
+Then, the output should be:
+0
+
+Precondition:
+The input `a` must be a valid single decimal digit string (`0` through `9`). When `a = "0"`, string formatting generates `"0"`, `"00"`, `"000"`, and `"0000"`, each evaluating to integer `0`, resulting in a sum of `0`.
+
 Hints:
 In case of input data being supplied to the question, it should be assumed to be a console input.
 
