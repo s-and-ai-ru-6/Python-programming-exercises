@@ -1797,6 +1797,26 @@ import random
 print(random.sample(range(100), 5))
 ```
 
+Smallest Supported Input / Boundary Case:
+```python
+import random
+print(random.sample(range(100), 0))
+```
+
+Invariant Specification & Bounded Variations:
+- **Core Invariant**: For any sampling `res = random.sample(population, k)` where `population = range(N)` and `0 <= k <= N`:
+  1. `isinstance(res, list)` is always `True`.
+  2. `len(res) == k` (exact sample size).
+  3. `len(set(res)) == k` (all elements are distinct / sampled without replacement).
+  4. Every element $x \in res$ satisfies $0 \le x < N$ (all elements remain strictly within the population boundary).
+- **Smallest Supported Input ($k = 0$)**: The smallest non-negative sample size supported by `random.sample()` is $k = 0$, yielding the empty list `[]`.
+- **Tested Bounded Variations**:
+  - Variation 1 ($k = 1$): Single element sample `random.sample(range(100), 1)` $\implies$ `len == 1`, $x \in [0, 99]$.
+  - Variation 2 ($k = 2$): Pair sample `random.sample(range(100), 2)` $\implies$ `len == 2`, distinct values in $[0, 99]$.
+  - Variation 3 ($k = 10$): Sub-sample `random.sample(range(100), 10)` $\implies$ `len == 10`, 10 distinct values in $[0, 99]$.
+  - Variation 4 ($k = 50$): Half-domain sample `random.sample(range(100), 50)` $\implies$ `len == 50`, 50 distinct values in $[0, 99]$.
+  - Variation 5 ($k = 100$): Full population sample `random.sample(range(100), 100)` $\implies$ `len == 100`, permutation of `range(100)`.
+
 ### Question 79
 Please write a program to randomly generate a list with 5 even numbers between 100 and 200 inclusive.
 

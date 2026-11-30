@@ -1,0 +1,23 @@
+Task: R28-T044
+Python Version: 3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]
+
+Published Solution Code:
+import random
+print(random.sample(range(100), 5))
+
+Published Solution Output (k=5): [91, 24, 97, 67, 70]
+Smallest Supported Input Code (k=0):
+import random
+print(random.sample(range(100), 0))
+
+Smallest Supported Input Output: []
+
+Tested Bounded Variations on domain range(100):
+ - k=1: length=1, unique=1, sample=[57]
+ - k=2: length=2, unique=2, sample=[50, 9]
+ - k=10: length=10, unique=10, sample=[22, 73, 47]
+ - k=50: length=50, unique=50, sample=[90, 3, 79]
+ - k=100: length=100, unique=100, sample=[55, 73, 53]
+
+Invariant Assertions (Type, Length, Uniqueness, Domain): ALL PASSED
+Deliberate Wrong Result Test: PASSED (caught assertion mismatch)
