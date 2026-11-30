@@ -1,0 +1,22 @@
+Python 3.14.7
+All checks passed
+
+Deliberate failure test: changed EXPECTED_OUTPUT to HELLO WORLDS
+Traceback (most recent call last):
+  File "/Users/adityaraj/assignment 1/Python-programming-exercises/work/R28-T050/check.py", line 29, in <module>
+    assert out == EXPECTED_OUTPUT, f"printed form differs: {out!r}"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: printed form differs: 'HELLO WORLD\nPRACTICE MAKES PERFECT\n'
+Exit code: 1
+
+Deliberate failure test: changed EXPECTED_OUTPUT to HELLO WORLDS
+Traceback (most recent call last):
+  File "/Users/adityaraj/assignment 1/Python-programming-exercises/work/R28-T050/check.py", line 29, in <module>
+    assert out == EXPECTED_OUTPUT, f"printed form differs: {out!r}"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: printed form differs: 'HELLO WORLD\nPRACTICE MAKES PERFECT\n'
+Exit code: 1
+
+Restored EXPECTED_OUTPUT, check run again:
+All checks passed
+Exit code: 0

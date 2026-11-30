@@ -254,6 +254,24 @@ while True:
 for sentence in lines:
     print(sentence)
 ```
+How the input ends: the program keeps reading lines until it receives an empty line, so the input must finish with a blank line. If the input simply stops without one, `input()` raises `EOFError`.
+
+Input (the last line is empty):
+```text
+Hello world
+Practice makes perfect
+<empty line>
+```
+
+Output:
+```text
+HELLO WORLD
+PRACTICE MAKES PERFECT
+```
+
+Smallest case: an input that is just one empty line. No sentence is stored, so the program prints nothing.
+
+Why a test matters: feeding the example above and comparing the exact output would fail if `s.upper()` were changed to `s.lower()` (the text stays lowercase) or if `lines.append(` were changed to `lines.insert(0, ` (the lines come out in reverse order).
 
 ### Question 10
 Level 2
