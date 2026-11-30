@@ -709,6 +709,11 @@ def square(num):
 print(square(2))
 print(square.__doc__)
 ```
+Smallest case: `square(0)` returns `0`, so `print(square(0))` prints `0`. (0 is an integer, so it meets the docstring's condition.)
+
+Reproducibility: this example uses no random numbers, dates or locale. It depends only on the Python version and on docstrings being kept. The text printed for `abs`, `int` and `input` comes from the interpreter that runs the example, and since Python 3.13 `square.__doc__` no longer contains the indentation of the source. Running with `python -OO` removes docstrings from Python code, so `print(square.__doc__)` would print `None`.
+
+Property: `print(abs.__doc__)`, `print(int.__doc__)` and `print(input.__doc__)` each print a non-empty string (type `str`). `print(input.__doc__)` only shows the documentation; it does not wait for typed input.
 ### Question 25
 Level 1
 

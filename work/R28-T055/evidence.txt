@@ -1,0 +1,14 @@
+Python 3.14.7
+All checks passed
+
+Deliberate failure test: changed EXPECTED_SQUARE_2 from 4 to 5
+Traceback (most recent call last):
+  File "/Users/adityaraj/assignment 1/Python-programming-exercises/work/R28-T055/check.py", line 43, in <module>
+    assert rest.startswith(EXPECTED_SQUARE_2), "square(2) printed an unexpected value"
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: square(2) printed an unexpected value
+Exit code: 1
+
+Restored EXPECTED_SQUARE_2 to 4, check run again:
+All checks passed
+Exit code: 0
