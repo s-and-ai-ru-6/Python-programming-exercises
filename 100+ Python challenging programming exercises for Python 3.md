@@ -923,6 +923,13 @@ Use ** operator to get power of a number.
 Use range() for loops.
 Use keys() to iterate keys in the dictionary. Also we can use item() to get key/value pairs.
 
+Step-by-step derivation:
+1. `d = dict()` initializes an empty dictionary `{}`.
+2. `for i in range(1, 21): d[i] = i**2` inserts 20 entries in insertion order: `{1: 1, 2: 4, 3: 9, ..., 20: 400}`.
+3. `d.keys()` yields a `dict_keys` view over the integer keys `1..20`.
+4. `for k in d.keys(): print(k)` prints each key (`1` through `20`), one per line.
+5. For the smallest 1-element range (`range(1, 2)`), `d` becomes `{1: 1}` and prints `1`.
+
 Solution
 ```python
 def printDict():
