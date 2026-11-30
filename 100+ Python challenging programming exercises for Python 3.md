@@ -2001,6 +2001,23 @@ li=list(set1)
 print(li)
 ```
 
+Smallest Supported Input / Boundary Case:
+```python
+set1=set([])
+set2=set([])
+set1 &= set2
+li=list(set1)
+print(li)
+```
+
+Regression Protection & Mutant Analysis:
+- **Operation Invariant**: The operator `&=` computes in-place set intersection ($S_1 \cap S_2$), preserving only elements present in both sets. For the published fixture, the intersection contains the single shared element `[35]`.
+- **Smallest Supported Case**: When both inputs are empty lists `[]`, `set1 &= set2` yields an empty set `set()`, resulting in `li = []`.
+- **One-Operation Mutant**: Replacing the intersection operator `&=` with the union operator `|=` (`set1 |= set2`) or difference operator `-=` (`set1 -= set2`).
+  - Under mutant `set1 |= set2`: `li` contains 11 elements instead of 1 (`len == 11` vs `len == 1`).
+  - Under mutant `set1 -= set2`: `li` excludes `35` instead of keeping it (`35 not in li`).
+  - A regression test asserting `li == [35]` strictly catches and rejects these mutants.
+
 ### Question 94
 With a given list [12,24,35,24,88,120,155,88,120,155], write a program to print this list after removing all duplicate values with original order reserved.
 
