@@ -1,0 +1,16 @@
+{
+  "task_id": "R28-T060",
+  "question": 89,
+  "python_version": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "published_example_stdout": "[24, 70, 120]",
+  "smallest_inputs": {
+    "[12, 24]": "[24]",
+    "[12]": "[]"
+  },
+  "mutant": {
+    "mutation": "i%2!=0 -> i%2==0",
+    "mutant_stdout": "[12, 35, 88, 155]",
+    "distinguished": true
+  },
+  "status": "PASS"
+}

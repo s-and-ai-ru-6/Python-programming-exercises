@@ -1940,6 +1940,12 @@ Hints:
 Use list comprehension to delete a bunch of element from a list.
 Use enumerate() to get (index, value) tuple.
 
+Explanation & regression note:
+- `enumerate(li)` pairs each element with its 0-based index: `(0, 12), (1, 24), (2, 35), (3, 70), (4, 88), (5, 120), (6, 155)`.
+- Filtering with `if i % 2 != 0` keeps only odd-indexed elements (`i in {1, 3, 5}`), producing `[24, 70, 120]`.
+- Mutating `i % 2 != 0` to `i % 2 == 0` inverts the predicate and produces `[12, 35, 88, 155]` instead.
+- Smallest supported inputs: `[12, 24]` produces `[24]` (removing index 0), and `[12]` produces `[]`.
+
 Solution:
 ```python
 li = [12,24,35,70,88,120,155]
