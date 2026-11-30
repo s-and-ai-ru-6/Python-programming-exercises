@@ -1952,9 +1952,10 @@ By using list comprehension, please write a program generate a 3*5*8 3D array wh
 
 Hints:
 Use list comprehension to make an array.
+Each nested list comprehension creates fresh inner list objects (avoid `[[[0] * 8] * 5] * 3`, which aliases inner lists so mutating one element mutates every row/plane). This is a deterministic, no-input demonstration with no external state, seeds, or locale dependence. For the smallest 3D shape (`1*1*1`), `[[[0 for col in range(1)] for col in range(1)] for row in range(1)]` produces `[[[0]]]`.
 
 Solution:
-```
+```python
 array = [[ [0 for col in range(8)] for col in range(5)] for row in range(3)]
 print(array)
 ```
