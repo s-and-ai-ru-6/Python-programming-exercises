@@ -1,0 +1,21 @@
+Task: R28-T043
+Python Version: 3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]
+
+Source Code (Method 1: Loop + List accumulator):
+l=[]
+for i in range(2000, 3201):
+    if (i%7==0) and (i%5!=0):
+        l.append(str(i))
+
+print(','.join(l))
+
+Alternative Code (Method 2: Generator expression):
+print(','.join(str(i) for i in range(2000, 3201) if i % 7 == 0 and i % 5 != 0))
+
+Comparison Results:
+- Output representation match: PASS (exact identical string)
+- Total matching numbers found: 138
+- First number: 2002
+- Last number: 3199
+- Divisibility constraints verified: PASS
+- Deliberate failure test: PASS (caught assertion mismatch)

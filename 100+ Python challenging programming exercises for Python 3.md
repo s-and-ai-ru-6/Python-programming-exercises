@@ -42,6 +42,16 @@ for i in range(2000, 3201):
 print(','.join(l))
 ```
 
+Alternative Method (Generator Expression):
+```python
+print(','.join(str(i) for i in range(2000, 3201) if i % 7 == 0 and i % 5 != 0))
+```
+
+Method Comparison & Intermediate Representation:
+- **Source Method (Imperative Loop + List Accumulator)**: Allocates an intermediate list `l`, evaluates each candidate sequentially, appends matching elements formatted as strings, and then joins them into the final output string.
+- **Alternative Method (Generator Expression Streaming)**: Evaluates items lazily on demand without building an intermediate 138-element list in memory, feeding elements directly to `str.join()`.
+- **Property & Output Assertion**: Both methods operate on the fixed range fixture `[2000, 3200]` with no external inputs, yield an identical comma-separated string of 138 numbers starting with `2002` and ending with `3199`, and preserve the required single-line comma-separated formatting.
+
 ### Question 2
 Level 1
 
